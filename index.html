@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=ea67a9c6">
+<link rel="stylesheet" href="assets/site.css?v=07d96c70">
 <script>(function(d){d.classList.add('js');var m=matchMedia('(prefers-reduced-motion: reduce)').matches,s;try{s=sessionStorage.getItem('psc-intro')}catch(e){}if(!m&&(!s||/intro=1/.test(location.search)))d.classList.add('intro-on');})(document.documentElement)</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "PRO SEO Cork", "url": "https://proseocork.ie/", "telephone": "+353212021092", "email": "info@proseocork.ie", "address": {"@type": "PostalAddress", "streetAddress": "Phoenix House, Monahan Road", "addressLocality": "Cork", "addressRegion": "Co. Cork", "postalCode": "T12 H1XY", "addressCountry": "IE"}, "areaServed": "Cork", "description": "SEO, PPC, web design and hosting company in Cork, Ireland."}</script>
 </head>
@@ -39,10 +39,11 @@
     <div class="header-cta">
       <a class="header-tel" href="tel:0212021092">021 202 1092</a>
       <a class="btn sm" href="contact/">Free quote</a>
-      <button class="burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+      <button class="burger" type="button" aria-label="Menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a class="ml" href="" style="transition-delay:0ms" aria-current="page"><small>01</small>Home</a><a class="ml" href="seo/" style="transition-delay:35ms"><small>02</small>SEO</a><a class="ml" href="web-design/" style="transition-delay:70ms"><small>03</small>Web Design</a><a class="ml" href="hosting/" style="transition-delay:105ms"><small>04</small>Hosting</a><a class="ml" href="ppc/" style="transition-delay:140ms"><small>05</small>PPC</a><a class="ml" href="digital-marketing/" style="transition-delay:175ms"><small>06</small>Digital Marketing</a><a class="ml" href="about/" style="transition-delay:210ms"><small>07</small>About</a><a class="ml" href="category/blog/" style="transition-delay:245ms"><small>08</small>Blog</a><a class="ml" href="contact/" style="transition-delay:280ms"><small>09</small>Contact</a><div class="mnav-foot"><a class="btn ghost" href="tel:0212021092">Call us</a><a class="btn" href="contact/">Free quote</a></div></nav>
 <main id="main">
 
 <section class="hero">
@@ -87,14 +88,18 @@
         <span class="eyebrow">Our main site</span>
         <h2 class="h2" style="margin:16px 0 18px">Part of SEO Solutions.</h2>
         <p style="font-size:19px;max-width:54ch">SEO Solutions is the number 1 ranking SEO company in Dublin and Ireland, with over 15 years of experience in the search engine optimisation industry. We deliver real results for our clients without jargon or excuses.</p>
-        <div class="hero-actions" style="margin-top:24px"><a class="btn" href="https://www.seosolutions.ie/" target="_blank" rel="noopener">Visit our main site · seosolutions.ie <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="hero-actions" style="margin-top:24px"><a class="btn" href="https://www.seosolutions.ie/" target="_blank" rel="noopener">Visit our main site <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <div class="facts">
-        <div class="fact"><b><span data-count="15">15</span>+</b><span>years in the SEO industry</span></div>
-        <div class="fact"><b data-count="118">118</b><span>five-star Google reviews</span></div>
-        <div class="fact"><b>#1</b><span>ranking SEO company in Dublin and Ireland</span></div>
-        <div class="fact"><b>8–5</b><span>support daily, plus emergency out-of-hours help</span></div>
-      </div>
+      <a class="preview" href="https://www.seosolutions.ie/" target="_blank" rel="noopener" aria-label="Open our main site, seosolutions.ie, in a new tab">
+        <div class="pv-bar" aria-hidden="true"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>seosolutions.ie</span></div>
+        <div class="pv-screen"><img src="assets/main/seosolutions-preview.jpg" alt="The SEO Solutions home page" width="800" height="1500" loading="lazy"><span class="pv-go">Visit seosolutions.ie <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+    <div class="facts" data-reveal>
+      <div class="fact"><b><span data-count="15">15</span>+</b><span>years in the SEO industry</span></div>
+      <div class="fact"><b data-count="118">118</b><span>five-star Google reviews</span></div>
+      <div class="fact"><b>#1</b><span>ranking SEO company in Dublin and Ireland</span></div>
+      <div class="fact"><b>8–5</b><span>support daily, plus emergency out-of-hours help</span></div>
     </div>
     <div class="badges" data-reveal>
       <a class="badge-tile" href="https://www.google.com/partners/agency?id=2642138943" target="_blank" rel="noopener"><img src="assets/main/google-partner.png" alt="Google Partner" width="290" height="278" loading="lazy"><span>We are proud to be a Google Partner</span></a>
@@ -234,6 +239,6 @@
   </div>
 </footer>
 <div class="callbar"><a class="btn ghost" href="tel:0212021092">Call us</a><a class="btn" href="contact/">Free quote</a></div>
-<script src="assets/site.js?v=f7ae6b70" defer></script>
+<script src="assets/site.js?v=d5bd9924" defer></script>
 </body>
 </html>

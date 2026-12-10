@@ -175,14 +175,18 @@ def main_site(r):
         <span class="eyebrow">Our main site</span>
         <h2 class="h2" style="margin:16px 0 18px">Part of SEO Solutions.</h2>
         <p style="font-size:19px;max-width:54ch">SEO Solutions is the number 1 ranking SEO company in Dublin and Ireland, with over 15 years of experience in the search engine optimisation industry. We deliver real results for our clients without jargon or excuses.</p>
-        <div class="hero-actions" style="margin-top:24px"><a class="btn" href="{MAIN}/" target="_blank" rel="noopener">Visit our main site · seosolutions.ie {ARR}</a></div>
+        <div class="hero-actions" style="margin-top:24px"><a class="btn" href="{MAIN}/" target="_blank" rel="noopener">Visit our main site {ARR}</a></div>
       </div>
-      <div class="facts">
-        <div class="fact"><b><span data-count="15">15</span>+</b><span>years in the SEO industry</span></div>
-        <div class="fact"><b data-count="{REVIEW_COUNT}">{REVIEW_COUNT}</b><span>five-star Google reviews</span></div>
-        <div class="fact"><b>#1</b><span>ranking SEO company in Dublin and Ireland</span></div>
-        <div class="fact"><b>8–5</b><span>support daily, plus emergency out-of-hours help</span></div>
-      </div>
+      <a class="preview" href="{MAIN}/" target="_blank" rel="noopener" aria-label="Open our main site, seosolutions.ie, in a new tab">
+        <div class="pv-bar" aria-hidden="true"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>seosolutions.ie</span></div>
+        <div class="pv-screen"><img src="{r}assets/main/seosolutions-preview.jpg" alt="The SEO Solutions home page" width="800" height="1500" loading="lazy"><span class="pv-go">Visit seosolutions.ie {ARR}</span></div>
+      </a>
+    </div>
+    <div class="facts" data-reveal>
+      <div class="fact"><b><span data-count="15">15</span>+</b><span>years in the SEO industry</span></div>
+      <div class="fact"><b data-count="{REVIEW_COUNT}">{REVIEW_COUNT}</b><span>five-star Google reviews</span></div>
+      <div class="fact"><b>#1</b><span>ranking SEO company in Dublin and Ireland</span></div>
+      <div class="fact"><b>8–5</b><span>support daily, plus emergency out-of-hours help</span></div>
     </div>
     <div class="badges" data-reveal>
       <a class="badge-tile" href="https://www.google.com/partners/agency?id=2642138943" target="_blank" rel="noopener"><img src="{r}assets/main/google-partner.png" alt="Google Partner" width="290" height="278" loading="lazy"><span>We are proud to be a Google Partner</span></a>
@@ -262,6 +266,8 @@ def page(path, title, desc, body, home=False, schema=''):
     r = '../' * depth
     nav = ''.join(f'<a href="{r}{u}"{" aria-current=\"page\"" if path == u else ""}>{t}</a>' for u, t in NAV)
     nav += f'<a href="{r}contact/"{" aria-current=\"page\"" if path == "contact/" else ""}>Contact</a>'
+    items = [('', 'Home')] + NAV + [('contact/', 'Contact')]
+    mnav = ''.join(f'<a class="ml" href="{r}{u}" style="transition-delay:{i*35}ms"{" aria-current=\"page\"" if path == u else ""}><small>{i+1:02d}</small>{t}</a>' for i, (u, t) in enumerate(items))
     intro_js = "if(!m&&(!s||/intro=1/.test(location.search)))d.classList.add('intro-on');" if home else ''
     doc = f'''<!DOCTYPE html>
 <html lang="en-IE">
@@ -295,10 +301,11 @@ def page(path, title, desc, body, home=False, schema=''):
     <div class="header-cta">
       <a class="header-tel" href="{TEL_HREF}">{TEL}</a>
       <a class="btn sm" href="{r}contact/">Free quote</a>
-      <button class="burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+      <button class="burger" type="button" aria-label="Menu" aria-controls="mnav" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Mobile">{mnav}<div class="mnav-foot"><a class="btn ghost" href="{TEL_HREF}">Call us</a><a class="btn" href="{r}contact/">Free quote</a></div></nav>
 <main id="main">
 {body(r) if callable(body) else body}
 </main>
