@@ -606,6 +606,7 @@ def contact(r):
         <li><small>Office</small><address>Phoenix House, Monahan Road,<br>Cork, Co. Cork T12 H1XY</address></li>
       </ul>
       <div class="map"><iframe title="Map showing PRO SEO Cork, Phoenix House, Monahan Road, Cork" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Phoenix+House,+Monahan+Road,+Cork,+T12+H1XY&amp;output=embed"></iframe></div>
+      <p style="margin:14px 0 0"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Phoenix+House%2C+Monahan+Road%2C+Cork+T12+H1XY" target="_blank" rel="noopener">Open in Google Maps {ARR}</a></p>
     </div>
     <form class="form" id="enquiry" data-to="{EMAIL}" data-reveal style="--d:.1s" novalidate>
       <h2>Request a free consultation</h2>

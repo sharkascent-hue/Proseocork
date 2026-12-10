@@ -22,16 +22,25 @@
       timers.forEach(clearTimeout);
       try { sessionStorage.setItem('psc-intro', '1'); } catch (e) {}
       intro.classList.add('out');
-      var max = Math.hypot(innerWidth, innerHeight) / 2 + 60, t0 = null, dur = 950;
+      root.classList.add('intro-reveal');
+      var lens = $('.intro-lens'), w = innerWidth, h = innerHeight, cx = w / 2, cy = h / 2;
+      var max = Math.hypot(w, h) / 2 + 40, t0 = null, dur = 1000;
+      var canClip = window.CSS && CSS.supports && CSS.supports('clip-path', 'path(evenodd, "M0 0H1V1H0Z")');
+      if (lens) { lens.style.width = lens.style.height = (max * 2) + 'px'; lens.style.opacity = 1; }
       ready();
+      function end() {
+        root.classList.remove('intro-on', 'intro-reveal'); intro.remove(); if (lens) lens.remove();
+      }
+      if (!canClip) { intro.style.transition = 'opacity .5s'; intro.style.opacity = 0; if (lens) lens.remove(); setTimeout(end, 520); return; }
       function step(t) {
         if (!t0) t0 = t;
-        var p = Math.min(1, (t - t0) / dur), e = p * p * p; // ease-in cubic: lens swells then rushes past
-        root.style.setProperty('--r', (e * max).toFixed(1) + 'px');
-        if (p < 1) requestAnimationFrame(step);
-        else { root.classList.remove('intro-on'); root.style.removeProperty('--r'); intro.remove(); var l = $('.intro-lens'); if (l) l.remove(); }
+        var p = Math.min(1, (t - t0) / dur), e = p * p * p, r = Math.max(.01, e * max); // lens swells, then rushes past
+        // punch a growing circular hole in the overlay; the ring itself only changes transform
+        intro.style.clipPath = 'path(evenodd, "M0 0H' + w + 'V' + h + 'H0Z M' + (cx + r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx - r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ' ' + cy + 'Z")';
+        if (lens) lens.style.transform = 'translate(-50%, -50%) scale(' + e.toFixed(4) + ')';
+        if (p < 1) requestAnimationFrame(step); else end();
       }
-      requestAnimationFrame(step);
+      setTimeout(function () { requestAnimationFrame(step); }, 120);
     }
 
     at(80, function () { intro.classList.add('s1'); });
@@ -53,7 +62,9 @@
   }
 
   /* ---------- Header / scroll ---------- */
-  function onScroll() {
+  var ticking = false;
+  function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; applyScroll(); }); }
+  function applyScroll() {
     var y = scrollY;
     root.classList.toggle('scrolled', y > 30);
     var h = document.documentElement.scrollHeight - innerHeight;
@@ -98,7 +109,7 @@
   }
 
   /* ---------- Statement: words light up with scroll ---------- */
-  var stmt, words;
+  var stmt, words, litN = -1;
   function initStatement() {
     stmt = $('.statement'); if (!stmt) return;
     stmt.innerHTML = stmt.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
@@ -109,6 +120,7 @@
     var r = stmt.getBoundingClientRect();
     var p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .35);
     var n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+    if (n === litN) return; litN = n;
     words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
   }
 
@@ -262,7 +274,7 @@
   function init() {
     runIntro(); nav(); initStatement(); reveal(); pointer(); heroSerp(); estimator(); ppc(); beforeAfter(); form(); replay();
     $$('input[type=range]').forEach(fill);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', onScroll, { passive: true }); applyScroll();
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
