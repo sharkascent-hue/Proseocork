@@ -371,8 +371,9 @@ def home(r):
     </div>
   </div>
 </section>
+{main_site(r)}
 
-<section class="section on-navy" style="padding-top:0;background:linear-gradient(var(--ink),var(--navy))">
+<section class="section on-navy" style="background:linear-gradient(var(--ink),var(--navy))">
   <div class="wrap">
     <div class="section-head" data-reveal><span class="eyebrow">What are you looking for today?</span><h2>An online presence isn’t enough. Dominate search.</h2>
       <p>Whether you need targeted PPC, advanced web design or strategic hosting, take the work off your back and hand it over to an industry professional.</p></div>
@@ -419,7 +420,6 @@ def home(r):
   </div>
 </section>
 
-{main_site(r)}
 {reviews(r)}
 
 <section class="section" style="padding-top:0">
