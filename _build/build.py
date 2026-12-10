@@ -5,15 +5,26 @@ Run:  python3 _build/build.py     (from the proseocork/ folder or anywhere)
 Writes plain HTML pages next to assets/. No dependencies.
 URL structure mirrors the live proseocork.ie site so existing rankings/links carry over.
 """
-import html, json, os
+import hashlib, html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 LONG = json.load(open(os.path.join(HERE, 'longform.json'), encoding='utf8'))
 
+def _ver(f):
+    return hashlib.md5(open(os.path.join(OUT, 'assets', f), 'rb').read()).hexdigest()[:8]
+
+
+CSS_V, JS_V = _ver('site.css'), _ver('site.js')
 TEL, TEL_HREF = '021 202 1092', 'tel:0212021092'
 EMAIL = 'info@proseocork.ie'
 ADDR = 'Phoenix House, Monahan Road, Cork, Co. Cork T12 H1XY'
+
+MAIN = 'https://www.seosolutions.ie'
+GREVIEWS = 'https://share.google/wH8EyDudexEotUaJ3'
+REVIEW_COUNT = 118
+STAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.6 7.1.9-5.2 4.9 1.3 7.100L12 18l-6.300 3.500 1.300-7.100L1.800 9.500l7.100-.9z"/></svg>'
+STARS = '<span class="stars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + '</span>'
 
 NAV = [('seo/', 'SEO'), ('web-design/', 'Web Design'), ('hosting/', 'Hosting'), ('ppc/', 'PPC'),
        ('digital-marketing/', 'Digital Marketing'), ('about/', 'About'), ('category/blog/', 'Blog')]
@@ -117,6 +128,74 @@ def find_more(r, paras, nxt):
 </section>'''
 
 
+def audit_band(r):
+    return f'''
+<section class="section on-paper" style="padding-block:clamp(48px,6vw,80px)">
+  <div class="wrap audit" data-reveal>
+    <div><span class="eyebrow">Free SEO analysis</span><h2 class="h2" style="margin-top:16px">Get a free SEO analysis report of your website.</h2><p style="margin:14px 0 0;max-width:50ch">So you can make an informed decision on your website’s search engine optimisation – explained without jargon or a cheesy sales pitch.</p></div>
+    <form class="audit-form" action="{r}contact/" method="get">
+      <label for="audit-domain" class="sr">Your website address</label>
+      <input id="audit-domain" name="domain" placeholder="yourbusiness.ie" inputmode="url" autocomplete="url" required>
+      <button class="btn" type="submit">Get my free analysis {ARR}</button>
+    </form>
+  </div>
+</section>'''
+
+
+def reviews(r):
+    quotes = [
+        ('These lads know what they are talking about, and they make this stuff easy to understand. I now have a great looking website, it works well, not only is it top ranked at Google, it now generates real enquiries, and we’re regularly closing sales.', 'Gerry Duffy', 'Videographer · gerryduffy.ie'),
+        ('The team has surpassed our expectations. We are ranking exactly where we wanted to be and more! We are amazed at their professionality and expert advice at each turn.', 'Gerry Flynn', 'kidselectriccarsuk.com'),
+        ('Within 12 weeks I am ranking in FIRST POSITION for most of my targeted keywords and top 3 for the others. Derek and his team are very professional and straight talking, which also helped me a lot.', 'Lida Hertel', 'Makeup Artist'),
+        ('My rankings were absolutely terrible and I was nowhere near my competitors. Now after 6 months I have 18 keywords in number 1 position, with another 21 keywords in the top 2–7 on first page also.', 'Mr. Kambiz Golchin', 'beaconfaceanddermatology.ie'),
+    ]
+    cards = ''.join(f'<figure class="tcard">{STARS}<blockquote>“{q}”</blockquote><figcaption><b>{n}</b><span>{w}</span></figcaption></figure>' for q, n, w in quotes)
+    return f'''
+<section class="section">
+  <div class="wrap">
+    <div class="rev-head" data-reveal>
+      <div><span class="eyebrow">Reviews</span><h2 class="h2" style="margin-top:16px"><span data-count="{REVIEW_COUNT}">{REVIEW_COUNT}</span> five-star Google reviews.</h2></div>
+      <a class="rev-score" href="{GREVIEWS}" target="_blank" rel="noopener"><b>5.0</b><span>{STARS}<small>Read our reviews on Google {ARR}</small></span></a>
+    </div>
+    <div class="tcards" data-reveal tabindex="0" aria-label="Client testimonials">{cards}</div>
+    <p class="fine" style="margin-top:18px">Reviews and testimonials are for SEO Solutions, our main agency.</p>
+  </div>
+</section>'''
+
+
+def main_site(r):
+    logos = ''.join(f'<div class="logo-tile"><img src="{r}assets/main/{f}" alt="{a}" loading="lazy"></div>' for f, a in [
+        ('kids-electric-cars-uk.svg', 'Kids Electric Cars UK'), ('irishroofers-logo.svg', 'Irish Roofers'), ('tommurphylogo.svg', 'Tom Murphy'), ('peptidesireland-logo.svg', 'Peptides Ireland')])
+    logos += f'<div class="logo-tile dark"><img src="{r}assets/oc-architects.jpg" alt="OC Architects &amp; Design, Cork" width="417" height="152" loading="lazy"></div>'
+    return f'''
+<section class="section on-paper">
+  <div class="wrap">
+    <div class="main-site" data-reveal>
+      <div>
+        <span class="eyebrow">Our main site</span>
+        <h2 class="h2" style="margin:16px 0 18px">Part of SEO Solutions.</h2>
+        <p style="font-size:19px;max-width:54ch">SEO Solutions is the number 1 ranking SEO company in Dublin and Ireland, with over 15 years of experience in the search engine optimisation industry. We deliver real results for our clients without jargon or excuses.</p>
+        <div class="hero-actions" style="margin-top:24px"><a class="btn" href="{MAIN}/" target="_blank" rel="noopener">Visit our main site · seosolutions.ie {ARR}</a></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b><span data-count="15">15</span>+</b><span>years in the SEO industry</span></div>
+        <div class="fact"><b data-count="{REVIEW_COUNT}">{REVIEW_COUNT}</b><span>five-star Google reviews</span></div>
+        <div class="fact"><b>#1</b><span>ranking SEO company in Dublin and Ireland</span></div>
+        <div class="fact"><b>8–5</b><span>support daily, plus emergency out-of-hours help</span></div>
+      </div>
+    </div>
+    <div class="badges" data-reveal>
+      <a class="badge-tile" href="https://www.google.com/partners/agency?id=2642138943" target="_blank" rel="noopener"><img src="{r}assets/main/google-partner.png" alt="Google Partner" width="290" height="278" loading="lazy"><span>We are proud to be a Google Partner</span></a>
+      <div class="badge-tile"><img src="{r}assets/award-2023.jpg" alt="2023 Winner – Best Rated SEO Agencies, Cork" width="600" height="600" loading="lazy"><span>Best Rated SEO Agencies, Cork · 2023</span></div>
+      <div class="badge-tile"><img src="{r}assets/main/best-seo-agency-dublin.jpg" alt="Best SEO agency Dublin award" width="600" height="600" loading="lazy"><span>Best Rated SEO Agencies, Dublin · 2023</span></div>
+      <div class="badge-tile"><img src="{r}assets/main/best-in-ireland.jpg" alt="Best in Ireland award" width="600" height="600" loading="lazy"><span>Best in Ireland</span></div>
+    </div>
+    <p class="cap" style="margin:clamp(40px,6vw,70px) 0 16px">We work for the best</p>
+    <div class="logos" data-reveal>{logos}</div>
+  </div>
+</section>'''
+
+
 def estimator():
     ctr = [0.28, 0.155, 0.11, 0.08, 0.065, 0.05, 0.04, 0.032, 0.027, 0.024]
     bars = ''.join(f'<i class="{"one" if i == 0 else ""}" data-p="{i+1}" style="--h:{c/0.28*100:.0f}%"></i>' for i, c in enumerate(ctr))
@@ -153,7 +232,7 @@ def footer(r, home):
       <div><h4>Services</h4><ul>{svc}</ul></div>
       <div><h4>Company</h4><ul>{co}</ul></div>
       <div><h4>Get in touch</h4><address>Phoenix House, Monahan Road,<br>Cork, Co. Cork T12 H1XY</address>
-        <ul style="margin-top:14px"><li><a href="{TEL_HREF}">{TEL}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+        <ul style="margin-top:14px"><li><a href="{TEL_HREF}">{TEL}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{MAIN}/" target="_blank" rel="noopener">Our main site: seosolutions.ie</a></li></ul></div>
     </div>
     <div class="foot-word" aria-hidden="true">PR<b>O</b> SEO</div>
     <div class="foot-base">
@@ -201,7 +280,7 @@ def page(path, title, desc, body, home=False, schema=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={CSS_V}">
 <script>(function(d){{d.classList.add('js');var m=matchMedia('(prefers-reduced-motion: reduce)').matches,s;try{{s=sessionStorage.getItem('psc-intro')}}catch(e){{}}{intro_js}}})(document.documentElement)</script>
 {schema}
 </head>
@@ -224,7 +303,7 @@ def page(path, title, desc, body, home=False, schema=''):
 {body(r) if callable(body) else body}
 </main>
 {footer(r, home)}
-<script src="{r}assets/site.js" defer></script>
+<script src="{r}assets/site.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
@@ -249,10 +328,12 @@ def home(r):
     cards = ''.join(f'<a class="svc" href="{r}{u}" data-reveal style="--d:{(i%2)*.1:.1f}s"><span class="num">0{i+1}</span><span class="go">{ARR}</span>{art}<h3>{t}</h3><p>{d}</p></a>' for i, (u, t, d, art) in enumerate(svc))
     marquee = ''.join(f'<span>{t}</span>' for t in ['Search Engine Optimisation', 'Web Design', 'Hosting', 'Pay Per Click', 'Digital Marketing', 'Cork, Ireland'] * 2)
     values = [
-        ('Clients first', 'Our values have always been deep-rooted: to put our clients first, helping them boost traffic to their websites without any gruelling work from their end.', '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.500-7 10-7 10z"/>'),
-        ('The whole package', 'A broad, diverse team of technicians, engineers and content producers. No cutting corners, no playing by halves.', '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
-        ('We over-deliver', 'Over-delivering is the only guaranteed way to meet a client’s requirements, so we always go above and beyond our initial promises.', '<path d="M4 18l6-6 4 4 6-9"/><path d="M15 7h5v5"/>'),
-        ('Honest communication', 'We keep you updated throughout every stage of the process, and communicate with transparency and honesty throughout our relationship.', '<path d="M4 5h16v11H9l-5 4z"/>'),
+        ('High rankings', 'We will vastly improve your current rankings within 30 days! Our systems will generate comprehensive reports to prove these results.', '<path d="M4 18l6-6 4 4 6-9"/><path d="M15 7h5v5"/>'),
+        ('Long term effects', 'We use a specialised mix of organic and non-organic SEO techniques that will keep your website constantly ranking at the top of the search engines.', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+        ('Qualified staff', 'All of our staff are highly motivated, qualified in various disciplines and have many years’ experience in search engine optimisation.', '<path d="M12 3l9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>'),
+        ('Support', 'Our staff are delighted to assist you via email, video call, face to face and telephone. We are available from 8am to 5pm daily, with emergency out-of-hours assistance.', '<path d="M4 5h16v11H9l-5 4z"/>'),
+        ('Powerful tools', 'We utilise the latest rank tracking software and tools that delve deep into the hidden issues that prevent your website from beating your key competitors.', '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
+        ('Confidentiality', 'Confidentiality is paramount. We will not work with your direct competitors and never disclose the methods that we have tailored to your website.', '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     ]
     vals = ''.join(f'<article class="value"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg></span><h3>{t}</h3><p>{d}</p></article>' for t, d, ic in values)
     return f'''
@@ -267,7 +348,7 @@ def home(r):
         <a class="btn" href="{r}contact/">Request a call back {ARR}</a>
         <a class="btn ghost" href="{TEL_HREF}">Call for a free quote · {TEL}</a>
       </div>
-      <div class="hero-proof fade-up" style="--d:.3s"><span>2023 Best Rated SEO Agency, Cork</span><span>Fully Irish owned</span><span>Based on Monahan Road, Cork</span></div>
+      <div class="hero-proof fade-up" style="--d:.3s"><span>{REVIEW_COUNT} five-star Google reviews</span><span>Google Partner</span><span>2023 Best Rated SEO Agency, Cork</span><span>Fully Irish owned</span></div>
     </div>
     <div class="serp fade-up" style="--d:.25s" aria-hidden="true">
       <div class="serp-bar">{MAG}<span class="q"></span><i class="caret"></i></div>
@@ -308,8 +389,8 @@ def home(r):
     {estimator()}
   </div>
 </section>
-
-<section class="section on-paper">
+{audit_band(r)}
+<section class="section on-paper" style="padding-top:0">
   <div class="wrap">
     <div class="section-head" data-reveal><span class="eyebrow">How we work</span><h2>A trusted, long-lasting relationship – not a one-off job.</h2></div>
     <div class="steps" data-reveal>
@@ -333,20 +414,15 @@ def home(r):
     </div>
   </div>
   <div class="wrap" style="margin-top:clamp(56px,8vw,100px)">
-    <div class="section-head" data-reveal><span class="eyebrow">Why PRO SEO</span><h2>Real leads. Real conversions. Real business.</h2></div>
-    <div class="values" data-reveal>{vals}</div>
+    <div class="section-head" data-reveal><span class="eyebrow">Why do our customers love us?</span><h2>Real leads. Real conversions. Real business.</h2></div>
+    <div class="values three" data-reveal>{vals}</div>
   </div>
 </section>
 
-<section class="section on-paper">
-  <div class="wrap proof" data-reveal>
-    <div class="award"><img src="{r}assets/award-2023.jpg" alt="2023 Winner – Best Rated SEO Agencies, Cork (SocialAppsHQ)" width="600" height="600" loading="lazy"></div>
-    <div><span class="eyebrow">Recognised in Cork</span><h2 class="h2" style="margin:16px 0 14px">2023 winner: Best Rated SEO Agencies, Cork.</h2><p style="max-width:52ch;margin:0">Companies choose to work with us time and time again because we offer not only clear, impressive results, but our personal commitment to making every job our priority.</p></div>
-    <div><p class="cap">Clients include</p><div class="client-logo"><img src="{r}assets/oc-architects.jpg" alt="OC Architects &amp; Design, Cork" width="417" height="152" loading="lazy"></div></div>
-  </div>
-</section>
+{main_site(r)}
+{reviews(r)}
 
-<section class="section">
+<section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="section-head" data-reveal><span class="eyebrow">From the blog</span><h2>Straight-talking SEO advice.</h2></div>
     <a class="post-card" href="{r}how-seo-can-help-cork-businesses/" data-reveal>
@@ -556,6 +632,12 @@ def dm(r):
       <p>Our websites work across all devices, including mobile, desktop, tablet and laptop. We aim to create user-friendly, visually pleasing and unique websites that will showcase your business to the online world. Our web design team will create a website that is suitable for your business and budget.</p>
       <a class="link-arrow" href="{r}web-design/">More about web design {ARR}</a></div></article>
   </div>
+</section>
+<section class="section on-navy">
+  <div class="wrap">
+    <div class="section-head" data-reveal><span class="eyebrow">Through our main agency, SEO Solutions</span><h2>Need something more specialised?</h2><p>Our main site covers the full range of search and marketing services.</p></div>
+    <div class="chips" data-reveal><a href="{MAIN}/seo-locations.html" target="_blank" rel="noopener">Local SEO</a><a href="{MAIN}/technical-seo.html" target="_blank" rel="noopener">Technical SEO</a><a href="{MAIN}/link-building-services.html" target="_blank" rel="noopener">Link Building</a><a href="{MAIN}/online-reputation-management.html" target="_blank" rel="noopener">Reputation Management</a><a href="{MAIN}/google-remarketing.html" target="_blank" rel="noopener">Google Remarketing</a><a href="{MAIN}/youtube-ads-management.html" target="_blank" rel="noopener">YouTube Ads Management</a><a href="{MAIN}/email-marketing.html" target="_blank" rel="noopener">Email Marketing</a><a href="{MAIN}/website-speed-improvement.html" target="_blank" rel="noopener">Website Speed Improvement</a><a href="{MAIN}/website-migration.html" target="_blank" rel="noopener">Website Migration</a><a href="{MAIN}/international-seo.html" target="_blank" rel="noopener">International SEO</a><a href="{MAIN}/white-label-seo.html" target="_blank" rel="noopener">White Label SEO</a><a href="{MAIN}/medical-healthcare-seo.html" target="_blank" rel="noopener">Medical / Healthcare SEO</a><a href="{MAIN}/construction-seo.html" target="_blank" rel="noopener">Construction SEO</a></div>
+  </div>
 </section>''' + cta_band(r, 'Digital marketing is fundamental to any business.', 'Talk to us today or request a free quote. We would love to hear from you.')
 
 
@@ -591,7 +673,7 @@ def about(r):
     <div><span class="eyebrow">Why companies choose us</span><h2 class="h2" style="margin:16px 0 14px">Time and time again.</h2><p style="max-width:56ch;margin:0">Companies choose to work with us time and time again because we can offer them not only clear, impressive results, but our personal commitment to making every job our priority. With years of knowledge and experience behind us, and the drive to make your digital marketing a success, you can count on us to deliver exactly what you hoped for – and more.</p></div>
     <div></div>
   </div>
-</section>''' + cta_band(r)
+</section>''' + reviews(r) + cta_band(r)
 
 
 # ------------------------------------------------------------------ CONTACT
@@ -603,7 +685,8 @@ def contact(r):
       <ul class="info-list">
         <li><small>Phone</small><a href="{TEL_HREF}">{TEL}</a></li>
         <li><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><small>Office</small><address>Phoenix House, Monahan Road,<br>Cork, Co. Cork T12 H1XY</address></li>
+        <li><small>Cork office</small><address>Phoenix House, Monahan Road,<br>Cork, Co. Cork T12 H1XY</address></li>
+        <li><small>Main agency · SEO Solutions, Dublin</small><a href="{MAIN}/" target="_blank" rel="noopener" style="font-size:20px">6a Trinity St, Dublin 2 · seosolutions.ie</a></li>
       </ul>
       <div class="map"><iframe title="Map showing PRO SEO Cork, Phoenix House, Monahan Road, Cork" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Phoenix+House,+Monahan+Road,+Cork,+T12+H1XY&amp;output=embed"></iframe></div>
       <p style="margin:14px 0 0"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Phoenix+House%2C+Monahan+Road%2C+Cork+T12+H1XY" target="_blank" rel="noopener">Open in Google Maps {ARR}</a></p>

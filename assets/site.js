@@ -253,6 +253,7 @@
   /* ---------- Contact form: opens the visitor's email app with the enquiry filled in ---------- */
   function form() {
     var f = $('#enquiry'); if (!f) return;
+    try { var dq = new URLSearchParams(location.search).get('domain'); if (dq) { f.elements.domain.value = dq.slice(0, 120); f.elements.message.value = 'Please send me a free SEO analysis of ' + dq.slice(0, 120) + '.'; f.elements.name.focus({ preventScroll: true }); } } catch (e) {}
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.reportValidity()) return;
